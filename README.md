@@ -1,28 +1,23 @@
 # Nishant Dwivedi
 
-**Backend & Automation Engineer**
+Backend and systems engineer focused on Linux isolation, concurrent services, data integrity, and observable infrastructure.
 
-I build reliable two-way API integrations, n8n and Python workflow automations, and guarded AI systems.
-Failure is handled by design: retries, idempotent writes, dead-letter queues, and human approval gates.
+## Selected Systems
 
-## Featured Systems
+| Repository | Stack | Engineering Focus |
+| :--- | :--- | :--- |
+| [gitbox](https://github.com/nishant-dd-24/gitbox) | Go, Linux (Bubblewrap, seccomp, cgroup v2) | Disposable, verified sandboxes for working on GitHub repos on Linux machines you do not fully trust: rootless namespaces, a seccomp filter checked by hash at run time, an allowlisted host-side proxy, and a broker that keeps the GitHub token out of the sandbox. |
+| [lsg](https://github.com/nishant-dd-24/lsg) | Python, SQLite, systemd, GTK 4, curses | Local-first Linux system monitor reading `/proc`, `sysfs`, and an optional least-privilege netlink process-history helper (`CAP_NET_ADMIN`, `CAP_DAC_READ_SEARCH`), backed by 38 unit, integration, and UI test modules. |
+| [course-management-api](https://github.com/nishant-dd-24/course-management-api) | Java 21, Spring Boot 4, PostgreSQL, Redis | RBAC-enforced API with Flyway migrations, Caffeine L1 + Redis L2 caching (Pub/Sub invalidation), Bucket4j distributed rate limiting, pessimistic locking (`SELECT ... FOR UPDATE`), and Testcontainers integration tests. |
+| [omnibill](https://github.com/nishant-dd-24/omnibill) | PHP 8.4, Laravel 13, PostgreSQL, Redis | Modular multi-tenant SaaS billing API with two layers of tenant isolation (application scopes and PostgreSQL Row-Level Security with separate database roles), verified Stripe webhooks stored once per event, and signed outbound webhooks sent from an outbox table. |
 
-| Repository | What It Solves | Key Safeguards & Stack |
-| --- | --- | --- |
-| [order-sync-hub](https://github.com/nishant-dd-24/order-sync-hub) | Two-way Shopify-ERP sync that keeps orders through an outage and writes each one once | Postgres inbox, field ownership, dead-letter queue with n8n replay, 327 CI tests |
-| [mcp-ops-gateway](https://github.com/nishant-dd-24/mcp-ops-gateway) | MCP server that lets an AI assistant query orders, tickets and payouts within each user's role | RBAC, server-side PII masking, human refund approvals, hash-chained audit log, 40-case eval |
-| [support-triage-engine](https://github.com/nishant-dd-24/support-triage-engine) | AI ticket drafts that cite the SOP they came from, with risky tickets passed to a person | Deterministic escalation guardrails, never auto-sends, FastAPI + n8n |
-| [lead-enricher-n8n](https://github.com/nishant-dd-24/lead-enricher-n8n) | Inbound lead enrichment and AI scoring, with hot leads posted to Slack | Idempotent CRM upsert, 3 tries per API call, error workflow to `#ops-alerts` |
-| [invoice-pdf-guard](https://github.com/nishant-dd-24/invoice-pdf-guard) | PDF invoices to Google Sheets or Excel, with wrong totals and repeats stopped | Line-item math gate, composite duplicate guard, `Needs_Review` alerts |
-| [competitor-price-tracker](https://github.com/nishant-dd-24/competitor-price-tracker) | JavaScript-rendered store monitoring that reports only what changed | Playwright, `robots.txt` compliance, alerts on drops of 5% or more and stock flips |
+## Engineering Focus
 
-## Engineering Standards
-
-- Idempotent writes and explicit retry/dead-letter handling
-- Human-in-the-loop approvals before AI touches customers or money
-- Deterministic offline mocks and automated `pytest` suites before handoff
-- Clear runbooks and environment-swappable configs
+- **Isolation & Security Boundaries:** Linux namespaces, seccomp filtering, cgroup v2 resource limits, least-privilege capabilities, and PostgreSQL Row-Level Security.
+- **Data & Concurrency Correctness:** Pessimistic locking, two-level cache invalidation after commit, row-level tenant isolation, and migrations checked against the entity model at startup.
+- **Verification Discipline:** Containerized integration tests against real PostgreSQL/Redis instances, static analysis, and explicit threat models and design docs.
 
 ## Core Stack
 
-Python · FastAPI · PostgreSQL · n8n · Docker · Playwright · SQLite · GitHub Actions · REST APIs · MCP
+**Languages:** Go, Python, Java, SQL, PHP  
+**Data & Infra:** PostgreSQL, Redis, SQLite, Docker, Linux (systemd, namespaces, cgroup v2), Nginx, GitHub Actions
